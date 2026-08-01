@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mini Banking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="fas fa-university me-2"></i>Mini Banking System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="customers.html">Customers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="accounts.html">Accounts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="transactions.html">Transactions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="logoutBtn">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-5">
+        <!-- Page Title -->
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold">Dashboard</h1>
+                <p class="text-muted">Welcome to Mini Banking Management System</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <div class="alert alert-info mb-0">
+                    <small>User: <strong id="usernamDisplay">Loading...</strong></small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="row mb-5">
+            <!-- Total Customers Card -->
+            <div class="col-md-4 mb-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted mb-1">Total Customers</p>
+                                <h2 class="text-primary fw-bold mb-0" id="totalCustomers">0</h2>
+                            </div>
+                            <div class="stat-icon bg-primary bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-users text-primary fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Accounts Card -->
+            <div class="col-md-4 mb-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted mb-1">Total Accounts</p>
+                                <h2 class="text-success fw-bold mb-0" id="totalAccounts">0</h2>
+                            </div>
+                            <div class="stat-icon bg-success bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-credit-card text-success fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Balance Card -->
+            <div class="col-md-4 mb-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <p class="text-muted mb-1">Total Balance</p>
+                                <h2 class="text-info fw-bold mb-0">₹ <span id="totalBalance">0.00</span></h2>
+                            </div>
+                            <div class="stat-icon bg-info bg-opacity-10 rounded-circle p-3">
+                                <i class="fas fa-wallet text-info fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h5 class="fw-bold mb-3">Quick Actions</h5>
+                <div class="row">
+                    <div class="col-md-3 mb-2">
+                        <a href="customers.html?action=add" class="btn btn-primary w-100">
+                            <i class="fas fa-user-plus me-2"></i>Add Customer
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="accounts.html?action=add" class="btn btn-success w-100">
+                            <i class="fas fa-credit-card me-2"></i>Create Account
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="transactions.html?action=deposit" class="btn btn-info w-100">
+                            <i class="fas fa-arrow-down me-2"></i>Deposit
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <a href="transactions.html?action=withdraw" class="btn btn-warning w-100">
+                            <i class="fas fa-arrow-up me-2"></i>Withdraw
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Container -->
+        <div id="alertContainer"></div>
+
+        <!-- Dashboard Info -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold mb-3">System Information</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Database: Connected</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Server: Running</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Authentication: Enabled</li>
+                            <li><i class="fas fa-info-circle text-info me-2"></i>Last Updated: Just now</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
